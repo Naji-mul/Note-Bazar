@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Note App</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">College Notes Hub</p>
+        <h1>Upload, Browse, Search & Share Study Notes</h1>
+        <p class="subtext">Students and teachers collaborate: juniors access seniors' materials, teachers upload study resources, and everyone can browse by subject or semester.</p>
+      </div>
+      <div class="hero-card">
+        <h2>Quick start</h2>
+        <ul>
+          <li>Upload PDFs or share links</li>
+          <li>Filter by subject / semester</li>
+          <li>Search notes instantly</li>
+          <li>View or download files</li>
+        </ul>
+      </div>
+    </header>
+
+    <section class="panel upload-panel">
+      <h2>Upload Study Notes</h2>
+      <form id="upload-form">
+        <div class="field-row">
+          <label for="note-title">Title</label>
+          <input id="note-title" name="note-title" type="text" placeholder="Enter note title" required />
+        </div>
+
+        <div class="field-row">
+          <label for="note-subject">Subject</label>
+          <input id="note-subject" name="note-subject" type="text" placeholder="e.g. Physics, Math, English" required />
+        </div>
+
+        <div class="field-row small-grid">
+          <div>
+            <label for="note-semester">Semester</label>
+            <select id="note-semester" required>
+              <option value="">Select semester</option>
+              <option>Semester 1</option>
+              <option>Semester 2</option>
+              <option>Semester 3</option>
+              <option>Semester 4</option>
+              <option>Semester 5</option>
+              <option>Semester 6</option>
+              <option>Semester 7</option>
+              <option>Semester 8</option>
+            </select>
+          </div>
+          <div>
+            <label for="note-role">Uploader Role</label>
+            <select id="note-role" required>
+              <option value="">Select role</option>
+              <option>Teacher</option>
+              <option>Senior Student</option>
+              <option>Junior Student</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <label for="note-type">Note Type</label>
+          <select id="note-type" required>
+            <option value="pdf">PDF</option>
+            <option value="link">Link</option>
+          </select>
+        </div>
+
+        <div class="field-row" id="file-field">
+          <label for="note-file">Upload PDF</label>
+          <div class="file-input-wrapper">
+            <input id="note-file" type="file" accept="application/pdf" />
+            <span id="file-name" class="file-display"></span>
+          </div>
+        </div>
+
+        <div class="field-row hidden" id="link-field">
+          <label for="note-link">Share URL</label>
+          <div class="link-input-wrapper">
+            <input id="note-link" type="url" placeholder="https://example.com/study-material" />
+            <span id="link-name" class="link-display"></span>
+          </div>
+        </div>
+
+        <button type="submit" class="primary-button">Save Note</button>
+      </form>
+      <div id="upload-status"></div>
+    </section>
+
+    <section class="panel filter-panel">
+      <h2>Browse & Search Notes</h2>
+      <div class="filter-grid">
+        <input id="search-input" type="search" placeholder="Search by title, subject, semester or uploader" />
+        <select id="filter-subject">
+          <option value="">All subjects</option>
+        </select>
+        <select id="filter-semester">
+          <option value="">All semesters</option>
+          <option>Semester 1</option>
+          <option>Semester 2</option>
+          <option>Semester 3</option>
+          <option>Semester 4</option>
+          <option>Semester 5</option>
+          <option>Semester 6</option>
+          <option>Semester 7</option>
+          <option>Semester 8</option>
+        </select>
+      </div>
+      <div id="notes-list" class="notes-grid"></div>
+    </section>
+  </div>
+
+  <template id="note-card-template">
+    <article class="note-card">
+      <div class="note-header">
+        <div>
+          <p class="note-label">{type}</p>
+          <h3 class="note-title">{title}</h3>
+        </div>
+        <span class="role-pill">{role}</span>
+      </div>
+      <p class="note-meta">{subject} • {semester}</p>
+      <p class="note-subtext">Uploaded by {uploader} on {date}</p>
+      <div class="card-actions">
+        <button class="secondary-button view-button">View</button>
+        <button class="secondary-button download-button" data-id="{id}">Download</button>
+        <button class="danger-button delete-button" data-id="{id}">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>
